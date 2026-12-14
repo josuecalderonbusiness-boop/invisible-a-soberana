@@ -42,6 +42,12 @@
     { "source": "/:path*", "destination": "/index.html" }
   ],
   "redirects": [
+    {"source": "/clasesgratis", "destination": "/martes/", "permanent": false},
+    {"source": "/clasesgratis/", "destination": "/martes/", "permanent": false},
+    {"source": "/clases-gratis", "destination": "/martes/", "permanent": false},
+    {"source": "/clases-gratis/", "destination": "/martes/", "permanent": false},
+    {"source": "/clases", "destination": "/martes/", "permanent": false},
+    {"source": "/clases/", "destination": "/martes/", "permanent": false},
     {"source": "/invitacion", "destination": "/martes/", "permanent": false},
     {"source": "/invitacion/", "destination": "/martes/", "permanent": false},
     {"source": "/parati", "destination": "/martes/", "permanent": false},

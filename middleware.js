@@ -14,6 +14,8 @@ export const config = {
 };
 
 const TARGET_HOST = 'he-intentado-todo-porque-nada-cambia.josuecalderon.lat';
+// Subdominio de la invitación a las clases gratis de los martes (página /martes).
+const INVITACION_HOST = 'invitacionparati.josuecalderon.lat';
 
 // Normaliza quitando la barra final (excepto en la raíz), para no tener que comparar
 // "/gracias" y "/gracias/" por separado en cada chequeo de abajo.
@@ -28,6 +30,10 @@ export default function middleware(request) {
   const host = request.headers.get('host') || '';
   const url = new URL(request.url);
   const pathname = normalizedPath(url);
+
+  if (host === INVITACION_HOST && pathname === '/') {
+    return rewrite(new URL('/public/martes/index.html' + url.search, request.url));
+  }
 
   if (host === TARGET_HOST) {
     if (pathname === '/') {

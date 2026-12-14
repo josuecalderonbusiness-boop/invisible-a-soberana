@@ -36,15 +36,17 @@
     { "source": "/clase-gratuita", "destination": "/public/clase-gratuita/index.html" },
     { "source": "/sala", "destination": "/public/sala/index.html" },
     { "source": "/bienvenida-bootcamp", "destination": "/public/bienvenida-bootcamp/index.html" },
-    { "source": "/invitacion", "destination": "/public/martes/index.html" },
-    { "source": "/invitacion/", "destination": "/public/martes/index.html" },
-    { "source": "/parati", "destination": "/public/martes/index.html" },
-    { "source": "/parati/", "destination": "/public/martes/index.html" },
-    { "source": "/invitacionparati", "destination": "/public/martes/index.html" },
-    { "source": "/invitacionparati/", "destination": "/public/martes/index.html" },
     { "source": "/martes", "destination": "/public/martes/index.html" },
     { "source": "/martes/", "destination": "/public/martes/index.html" },
     { "source": "/martes/:path*", "destination": "/public/martes/:path*" },
     { "source": "/:path*", "destination": "/index.html" }
+  ],
+  "redirects": [
+    {"source": "/invitacion", "destination": "/martes/", "permanent": false},
+    {"source": "/invitacion/", "destination": "/martes/", "permanent": false},
+    {"source": "/parati", "destination": "/martes/", "permanent": false},
+    {"source": "/parati/", "destination": "/martes/", "permanent": false},
+    {"source": "/invitacionparati", "destination": "/martes/", "permanent": false},
+    {"source": "/invitacionparati/", "destination": "/martes/", "permanent": false}
   ]
 }

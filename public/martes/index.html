@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/martes/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tienes una invitación · Josué Calderón</title>
+<meta name="description" content="Hablemos los martes: recupera tu lugar en la relación sin esperar que él cambie primero.">
+<meta property="og:title" content="Tienes una invitación de Josué Calderón">
+<meta property="og:description" content="Hablemos los martes · 7 p. m. (Colombia) · en vivo por Instagram.">
+<meta property="og:image" content="https://invisible-a-soberana.josuecalderon.lat/martes/casa_fin.jpg">
+<meta name="theme-color" content="#F1E6D2">
+<link rel="preload" as="image" href="casa_ini.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#F1E6D2; --card:#FBF6EC; --ink:#4A2A2A; --wine:#7A2232; --muted:#8B6F68; --ease:cubic-bezier(.22,.8,.24,1); }
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  html { -webkit-text-size-adjust:100%; }
+  body { background:var(--paper); color:var(--ink); font-family:'Jost',sans-serif; }
+  body.locked { overflow:hidden; }
+
+  .scene { position:relative; height:100svh; overflow:hidden; background:var(--paper) url(casa_ini.jpg) center/cover; cursor:pointer; }
+  .box { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+         width:max(100vw, 100svh * 9 / 16); height:max(100svh, 100vw * 16 / 9); }
+  .box video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+
+  .hint { position:absolute; left:0; right:0; top:66%; text-align:center; font-size:12px; letter-spacing:.24em; text-transform:uppercase; color:var(--wine);
+          animation:pulse 1.8s ease-in-out infinite; transition:opacity .4s; }
+  .hint::before { content:""; display:block; width:74px; height:74px; margin:-104px auto 30px; border-radius:50%; border:1.5px solid rgba(184,137,42,.75);
+          animation:ring 1.8s ease-out infinite; }
+  @keyframes pulse { 0%,100% { opacity:.55 } 50% { opacity:1 } }
+  @keyframes ring { 0% { transform:scale(.85); opacity:.9 } 100% { transform:scale(1.35); opacity:0 } }
+  .playing .hint, .playing .hint::before { animation:none; opacity:0; visibility:hidden; pointer-events:none; }
+
+  .box { container-type:size; }
+  .card { --u:min(1cqw, 1.12vw); position:absolute; left:50%; width:calc(78 * var(--u)); margin-left:calc(-39 * var(--u)); bottom:3.5%;
+          padding:calc(5.6 * var(--u)) calc(6.5 * var(--u)) calc(6 * var(--u)); isolation:isolate;
+          display:flex; flex-direction:column; align-items:center; text-align:center;
+          transform:translateY(140cqh) rotate(3deg);
+          transition:transform 1.2s cubic-bezier(.2,.9,.25,1.05); pointer-events:none; }
+  /* el papel: color crema, fibras y borde irregular (deckle) */
+  .card::before { content:""; position:absolute; inset:0; z-index:-1;
+          background-color:#F8F0E1;
+          background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+            radial-gradient(120% 90% at 50% 40%, rgba(255,255,255,.55), rgba(226,208,180,.35));
+          filter:url(#deckle) drop-shadow(0 calc(1.5 * var(--u)) calc(2.2 * var(--u)) rgba(92,56,30,.22)); }
+  .card.on { transform:translateY(0) rotate(-1deg); pointer-events:auto; }
+  .card > * { opacity:0; transform:translateY(6px); transition:opacity .6s var(--ease), transform .6s var(--ease); }
+  .card.on > * { opacity:1; transform:none; transition-delay:.6s; }
+  .card.on > :nth-child(2) { transition-delay:.7s } .card.on > :nth-child(3) { transition-delay:.8s }
+  .card.on > :nth-child(4) { transition-delay:.9s } .card.on > :nth-child(5) { transition-delay:1s }
+
+  .name { font-size:calc(2.6 * var(--u)); font-weight:500; letter-spacing:.32em; text-transform:uppercase; color:var(--muted); }
+  .title { margin-top:calc(1.6 * var(--u)); font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:calc(8.6 * var(--u)); line-height:1; color:var(--wine); white-space:nowrap; }
+  .promise { margin-top:calc(2.6 * var(--u)); font-family:'Cormorant Garamond',serif; font-size:calc(4.6 * var(--u)); font-weight:600; line-height:1.15; color:var(--ink); }
+  .promise em { font-weight:500; color:var(--wine); }
+  .meta { margin-top:calc(2.8 * var(--u)); padding-top:calc(2.2 * var(--u)); border-top:1px solid rgba(122,34,50,.2); width:86%;
+          font-size:calc(2.9 * var(--u)); letter-spacing:.08em; color:var(--ink); line-height:1.5; }
+  .meta b { font-weight:500; color:var(--wine); text-transform:uppercase; letter-spacing:.12em; }
+  .count { font-variant-numeric:tabular-nums; color:var(--muted); }
+  .btn { position:relative; overflow:hidden; margin-top:calc(3.2 * var(--u)); display:block; width:92%; padding:calc(3.4 * var(--u)) calc(2 * var(--u)); border-radius:999px;
+         background:var(--wine); color:#FBEFE0; text-decoration:none; font-size:calc(3.5 * var(--u)); font-weight:500; letter-spacing:.1em; text-transform:uppercase; line-height:1.2;
+         box-shadow:0 calc(1.4 * var(--u)) calc(3 * var(--u)) rgba(122,34,50,.3); }
+  .btn::after { content:""; position:absolute; top:0; bottom:0; width:35%; left:-50%;
+                background:linear-gradient(100deg,transparent,rgba(255,236,200,.4),transparent); animation:shine 4s ease-in-out 1.5s infinite; }
+  @keyframes shine { 0% { left:-50% } 30%,100% { left:130% } }
+  .btn:active { transform:scale(.98); }
+
+
+
+  @media (prefers-reduced-motion: reduce) { .hint, .hint::before, .btn::after { animation:none; } }
+
+  /* ═══ Bajando: quién es Josué ═══ */
+  .more { position:relative; z-index:2; max-width:440px; margin:0 auto; padding:40px 24px 0; }
+  .kicker { font-size:11px; font-weight:500; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); text-align:center; }
+  .h2 { margin-top:6px; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:36px; line-height:1.05; color:var(--wine); text-align:center; }
+  .who { margin-top:22px; display:grid; grid-template-columns:44% 1fr; gap:18px; align-items:center; }
+  .photo { position:relative; transform:rotate(-3deg); padding:7px 7px 22px; isolation:isolate; }
+  .photo::before { content:""; position:absolute; inset:0; z-index:-1; background:#FBF6EC; filter:url(#deckle) drop-shadow(0 6px 10px rgba(92,56,30,.22)); }
+  .photo img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; }
+  .photo::after { content:""; position:absolute; top:-9px; left:50%; width:56px; height:18px; margin-left:-28px; transform:rotate(4deg); background:rgba(205,175,130,.55); }
+  .p { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:500; line-height:1.3; color:var(--ink); }
+  .p b { font-weight:600; color:var(--wine); }
+  .story { margin-top:44px; text-align:center; }
+  .story .l { font-family:'Cormorant Garamond',serif; font-weight:500; font-size:24px; line-height:1.22; color:var(--ink); }
+  .story .l + .l { margin-top:18px; }
+  .story .big { font-style:italic; font-size:34px; line-height:1.08; color:var(--wine); }
+  .story .small { font-family:'Jost',sans-serif; font-size:15px; line-height:1.6; color:var(--muted); }
+
+  .wine { position:relative; isolation:isolate; margin:56px -10px 0; padding:44px 30px 40px; text-align:center; color:#F6E8D4; }
+  .wine::before { content:""; position:absolute; inset:0; z-index:-1; background:#6E1D2B;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .02 0 0 0 0 .04 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+      filter:url(#deckle) drop-shadow(0 10px 16px rgba(60,15,20,.3)); transform:rotate(-1deg); }
+  .wine .k { font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#E2BE86; }
+  .wine .t { margin-top:12px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:30px; line-height:1.12; }
+  .wine .t em { color:#EBCB8B; }
+  .wine .s { margin-top:16px; font-size:14px; line-height:1.6; color:rgba(246,232,212,.82); }
+  .wine .s2 { margin-top:14px; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#E2BE86; line-height:1.7; }
+  .bye { margin-top:54px; text-align:center; }
+  .bye .w { font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:36px; line-height:1.05; color:var(--wine); }
+  .bye .m { margin-top:14px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:22px; line-height:1.28; color:var(--ink); }
+  .bye .m em { color:var(--wine); }
+  .bye .sig { margin-top:14px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--muted); }
+  .hours { margin:34px auto 0; max-width:300px; font-size:12.5px; color:var(--muted); line-height:1.75; }
+  .hours dl { display:grid; grid-template-columns:1fr auto; }
+  .hours dd { text-align:right; color:var(--ink); }
+  .safe { margin-top:18px; text-align:center; font-size:12px; line-height:1.7; color:var(--muted); }
+  .safe a { color:var(--wine); }
+  .pile { position:relative; height:190px; margin-top:20px; }   /* aquí se amontonan las cosas que caen */
+  .endpad { height:calc(96px + env(safe-area-inset-bottom)); }
+
+  /* Entrada de textos: de abajo hacia arriba con desenfoque */
+  .rv { opacity:0; transform:translateY(34px); filter:blur(10px); transition:opacity 1s var(--ease), transform 1.1s var(--ease), filter 1s var(--ease); }
+  .rv.in { opacity:1; transform:none; filter:none; }
+  .photo.rv { transform:translateY(34px) rotate(-3deg); } .photo.rv.in { transform:rotate(-3deg); }
+
+  /* Lo que cae de la casita */
+  .fall { position:absolute; left:0; top:0; width:100%; pointer-events:none; z-index:1; overflow:hidden; }
+  .fall img { position:absolute; left:0; top:0; will-change:transform; filter:drop-shadow(0 3px 3px rgba(80,40,20,.25)); opacity:0; transition:opacity .6s; }
+  .fall img.vis { opacity:1; }
+
+  /* Botón de sonido */
+  .snd { position:fixed; top:calc(12px + env(safe-area-inset-top)); right:12px; z-index:45; width:40px; height:40px; border-radius:50%; border:0;
+         display:grid; place-items:center; color:var(--wine); background:rgba(251,246,236,.82); box-shadow:0 3px 10px rgba(92,56,30,.18);
+         -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .5s; }
+  .snd.show { opacity:1; pointer-events:auto; }
+  .snd svg { width:20px; height:20px; grid-area:1/1; }
+  .snd .off { display:none; } .snd.muted .on { display:none; } .snd.muted .off { display:block; }
+
+  /* Botón fijo de WhatsApp */
+  .dock { position:fixed; left:0; right:0; bottom:0; z-index:40; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+      background:linear-gradient(to top, rgba(241,230,210,.97) 60%, rgba(241,230,210,0));
+      transform:translateY(110%); transition:transform .5s var(--ease); }
+  .dock.on { transform:none; }
+  .dock a { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px; max-width:420px; margin:0 auto; padding:15px 14px; border-radius:999px;
+      background:var(--wine); color:#FBEFE0; text-decoration:none; font-size:14px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; box-shadow:0 8px 18px rgba(122,34,50,.32); }
+  .dock a::after { content:""; position:absolute; top:0; bottom:0; width:35%; left:-50%; background:linear-gradient(100deg,transparent,rgba(255,236,200,.4),transparent); animation:shine 4s ease-in-out 1s infinite; }
+  .dock svg { width:20px; height:20px; flex:none; }
+  .dock small { display:block; margin-top:6px; text-align:center; font-size:11px; color:var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity:1; transform:none; filter:none; transition:none; } .dock a::after { animation:none; } }
+</style>
+</head>
+<body class="locked">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="deckle" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+
+<section class="scene" id="scene" role="button" aria-label="Abrir la invitación" tabindex="0">
+  <div class="box">
+    <video id="v" src="casa.mp4" poster="casa_ini.jpg" muted playsinline preload="auto"></video>
+    <audio id="sfx" src="sonidos.mp3" preload="auto"></audio>
+    <audio id="mus" src="musica.mp3" preload="auto" loop></audio>
+    <div class="card" id="card">
+      <p class="name">Josué Calderón</p>
+      <p class="title">Hablemos los martes</p>
+      <p class="promise">Cada martes te enseño a recuperar tu lugar en la relación, <em>sin esperar que él cambie primero.</em></p>
+      <p class="meta"><b>Martes · 7 p. m.</b> (Colombia)<br>En vivo en Instagram · gratis<br><span class="count" id="count"></span></p>
+      <a class="btn" id="cta" href="https://chat.whatsapp.com/JQxWniAcAcqL48Tuj0IjHn" rel="noopener">Avísame por WhatsApp</a>
+    </div>
+  </div>
+  <p class="hint" id="hint">Toca el sello</p>
+</section>
+
+<div class="fall" id="fall" aria-hidden="true"></div>
+<main class="more" id="more">
+  <p class="kicker rv">Quién te habla</p>
+  <h2 class="h2 rv">Hola, soy Josué</h2>
+  <div class="who">
+    <div class="photo rv"><img src="josue.webp" alt="Josué Calderón" width="448" height="560" loading="lazy"></div>
+    <p class="p rv">Llevo <b>15 años casado</b>, tengo dos hijos y una casa que no siempre estuvo en paz.</p>
+  </div>
+
+  <div class="story">
+    <p class="l rv">Durante años fui ese hombre.</p>
+    <p class="l big rv">El que estaba ahí…<br>y no la veía.</p>
+    <p class="l rv">Trabajaba, resolvía, creía que estábamos bien.</p>
+    <p class="l rv">Mientras ella lo sostenía todo, <em style="color:var(--wine)">sola, a mi lado.</em></p>
+    <p class="l small rv">Hasta que entendí lo que pasaba en mi cabeza y lo que nunca le dije.</p>
+  </div>
+
+  <section class="wine rv">
+    <p class="k">Desde el otro lado</p>
+    <p class="t">Lo que él piensa<br><em>y no te dice,</em><br>yo lo viví por dentro.</p>
+    <p class="s">Por eso cada martes te muestro al hombre que está del otro lado y te enseño a recuperar tu lugar, sin esperar que él cambie primero.</p>
+    <p class="s2">En vivo en Instagram · 7 p. m. (Colombia) · gratis</p>
+  </section>
+
+  <div class="hours rv">
+    <dl>
+      <dt>Colombia, Perú, Ecuador</dt><dd>7:00 p. m.</dd>
+      <dt>México (centro)</dt><dd>6:00 p. m.</dd>
+      <dt>Argentina, Chile</dt><dd>9:00 p. m.</dd>
+      <dt>EE. UU. (Este / Pacífico)</dt><dd>7:00 / 4:00 p. m.</dd>
+      <dt>España</dt><dd>miércoles 1:00 a. m.</dd>
+    </dl>
+  </div>
+  <p class="safe rv">El vivo es en <a href="https://www.instagram.com/josuecalderon.oficial/" rel="noopener">@josuecalderon.oficial</a>.<br>El grupo es solo de avisos. Nunca te pediremos contraseñas ni datos bancarios.</p>
+  <div class="bye">
+    <p class="w rv">Eres bienvenida, siempre.</p>
+    <p class="m rv">Espero que puedas recuperar tu lugar <em>y tu brillo,</em> sin tener que dejar a tu familia.</p>
+    <p class="sig rv">— Josué</p>
+  </div>
+  <div class="pile" id="pile"></div>
+  <div class="endpad"></div>
+</main>
+
+<button class="snd" id="snd" type="button" aria-label="Quitar el sonido">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+<div class="dock" id="dock">
+  <a href="https://chat.whatsapp.com/JQxWniAcAcqL48Tuj0IjHn" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>Avísame por WhatsApp</a>
+  <small id="dockNote">Gratis · martes 7 p. m. (Colombia) · en vivo en Instagram</small>
+</div>
+
+<script>
+  (function () {
+    var scene = document.getElementById('scene'), v = document.getElementById('v'), card = document.getElementById('card');
+    var CARD_AT = 7.9;
+    var started = false, shown = false;
+    function showCard() {
+      if (shown) return; shown = true;
+      card.classList.add('on'); scene.classList.add('done'); document.body.classList.remove('locked');
+    }
+    // Sonido: piano suave + un sonido de papel en cada momento del video
+    var sfx = document.getElementById('sfx'), mus = document.getElementById('mus'), snd = document.getElementById('snd');
+    var muted = false, audioOn = false, MUS_VOL = .42;
+    sfx.volume = .42; mus.volume = 0;
+    function fadeMusic(to, ms) {
+      var from = mus.volume, t0 = performance.now();
+      (function step(now) { var k = Math.min(1, (now - t0) / ms); mus.volume = from + (to - from) * k; if (k < 1) requestAnimationFrame(step); })(t0);
+    }
+    function startAudio() {
+      if (audioOn || muted) return;
+      var p = mus.play();
+      if (p && p.then) p.then(function () { audioOn = true; snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }).catch(function () {});
+      else { audioOn = true; snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }
+    }
+    function syncSfx() {
+      if (muted || !audioOn) return;
+      if (!v.paused && v.currentTime < 9.6) { try { sfx.currentTime = v.currentTime; } catch (e) {} sfx.play().catch(function () {}); }
+    }
+    v.addEventListener('playing', syncSfx);
+    // Sonidos al bajar: hojas que caen y cosas que se posan abajo
+    var FX = { hoja: [1,2,3,4,5,6].map(function (n) { return 'son/hoja' + n + '.mp3'; }), posa: ['son/posa1.mp3','son/posa2.mp3','son/posa3.mp3'] };
+    var fxLast = { hoja: 0, posa: 0 }, fxGap = { hoja: 320, posa: 120 }, fxVol = { hoja: .13, posa: .12 }, fxBank = {};
+    Object.keys(FX).forEach(function (k) { fxBank[k] = FX[k].map(function (src) { var a = new Audio(src); a.preload = 'auto'; return a; }); });
+    window.playFx = function (kind) {
+      if (!audioOn || muted || document.hidden) return;
+      var now = performance.now(); if (now - fxLast[kind] < fxGap[kind]) return; fxLast[kind] = now;
+      var list = fxBank[kind], a = list[Math.floor(Math.random() * list.length)].cloneNode();
+      a.volume = fxVol[kind] * (0.7 + Math.random() * 0.3); a.play().catch(function () {});
+    };
+    // si la página se abrió sola, el sonido arranca con el primer toque
+    ['pointerdown', 'touchend', 'keydown'].forEach(function (ev) { addEventListener(ev, startAudio, { passive: true }); });
+    snd.addEventListener('click', function (e) {
+      e.stopPropagation(); muted = !muted; snd.classList.toggle('muted', muted); snd.setAttribute('aria-label', muted ? 'Poner el sonido' : 'Quitar el sonido');
+      if (muted) { mus.pause(); sfx.pause(); } else if (!audioOn) { startAudio(); } else { mus.play().catch(function () {}); fadeMusic(MUS_VOL, 800); syncSfx(); }
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { mus.pause(); sfx.pause(); } else if (audioOn && !muted) mus.play().catch(function () {});
+    });
+
+    function start() {
+      if (started) return; started = true;
+      scene.classList.add('playing');
+      startAudio();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.currentTime = v.duration || 10; showCard(); });
+    }
+    scene.addEventListener('click', function (e) { if (!e.target.closest('.btn')) start(); });
+    scene.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); } });
+    v.addEventListener('timeupdate', function () { if (v.currentTime >= CARD_AT) showCard(); });
+    v.addEventListener('ended', showCard);
+    v.addEventListener('error', function () { scene.style.backgroundImage = 'url(casa_fin.jpg)'; started = true; scene.classList.add('playing'); showCard(); });
+    setTimeout(start, 3500);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var toEnd = function () { v.currentTime = v.duration - 0.05; };
+      if (v.readyState >= 1) toEnd(); else v.addEventListener('loadedmetadata', toEnd);
+      started = true; scene.classList.add('playing'); showCard();
+    }
+  })();
+
+  var FIRST = Date.UTC(2026, 11, 23, 0, 0, 0), WEEK = 7 * 864e5, LENGTH = 90 * 6e4;
+  function nextLive(now) { return now < FIRST + LENGTH ? FIRST : FIRST + Math.ceil((now - FIRST - LENGTH) / WEEK) * WEEK; }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  var t = nextLive(Date.now()), el = document.getElementById('count');
+  function tick() {
+    var now = Date.now(), diff = t - now;
+    if (diff <= 0) { if (now < t + LENGTH) { el.textContent = '¡Estamos en vivo ahora!'; return; } t = nextLive(now); diff = t - now; }
+    var s = Math.floor(diff / 1000), d = Math.floor(s / 86400);
+    el.textContent = 'Faltan ' + (d ? d + (d === 1 ? ' día ' : ' días ') : '') + pad(Math.floor(s % 86400 / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Aparición al bajar + botón fijo cuando el de la tarjeta ya no se ve
+  (function () {
+    var els = document.querySelectorAll('.rv'), dock = document.getElementById('dock'), cta = document.getElementById('cta'), card = document.getElementById('card');
+    if (!('IntersectionObserver' in window)) { for (var i = 0; i < els.length; i++) els[i].classList.add('in'); dock.classList.add('on'); return; }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+    var ctaVisible = true;
+    new IntersectionObserver(function (en) { ctaVisible = en[0].isIntersecting; upd(); }).observe(cta);
+    function upd() { dock.classList.toggle('on', card.classList.contains('on') && !ctaVisible); }
+    new MutationObserver(upd).observe(card, { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  // Detalles de la casita que caen al bajar y se amontonan al final
+  (function () {
+    var layer = document.getElementById('fall'), pile = document.getElementById('pile');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ;
+    // [archivo, tamaño, tipo]  f=flor h=hoja p=pétalo o=objeto
+    var D = [[0,50,'f'],[1,44,'f'],[2,52,'f'],[3,46,'f'],[4,42,'f'],[5,50,'f'],
+             [6,58,'h'],[7,54,'h'],[8,46,'h'],[9,56,'h'],[10,52,'h'],[11,44,'h'],
+             [12,42,'h'],[13,48,'h'],[16,38,'h'],[18,40,'h'],
+             [14,28,'p'],[15,26,'p'],[17,30,'p'],[19,28,'p'],[20,26,'p'],
+             [21,56,'o'],[22,52,'o'],[23,50,'o'],[24,58,'o'],[25,62,'o'],[26,64,'o']];
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    var items = D.map(function (d, i) {
+      var el = new Image(); el.src = 'cae/e' + (d[0] < 10 ? '0' : '') + d[0] + '.webp'; el.alt = '';
+      el.style.width = d[1] + 'px'; el.decoding = 'async'; layer.appendChild(el);
+      return { el: el, size: d[1], type: d[2], hero: i % 3 === 0, side: Math.random() < .5 ? 0 : 1,
+               r0: rnd(-40, 40), spin: rnd(-260, 260) * (d[2] === 'o' ? .3 : 1), wob: rnd(10, 22), ph: rnd(0, 6.28), lane: rnd(0, 1) };
+    });
+    var L = {};
+    function layout() {
+      var vw = document.documentElement.clientWidth, vh = innerHeight;
+      var H = document.documentElement.scrollHeight; layer.style.height = H + 'px';
+      var pr = pile.getBoundingClientRect(), pTop = pr.top + scrollY, pBot = pr.bottom + scrollY;
+      L = { vw: vw, vh: vh, max: Math.max(1, H - vh) };
+      // objetos abajo, flores y hojas encima, repartidos a lo ancho
+      var order = items.slice().sort(function (a, b) { return (a.type === 'o' ? 0 : 1) - (b.type === 'o' ? 0 : 1); });
+      var n = order.length;
+      order.forEach(function (it, k) {
+        var row = it.type === 'o' ? 0 : (k % 2 ? 1 : 2);
+        it.rx = Math.min(vw - it.size - 4, Math.max(4, ((k * 0.618) % 1) * (vw - it.size)));
+        it.ry = pBot - it.size - row * 26 - rnd(0, 14);
+        it.rr = it.type === 'o' ? rnd(-12, 12) : rnd(-70, 70);
+        var docStart = it.hero ? rnd(vh * .12, vh * .5) : rnd(vh * .9, Math.max(vh, pTop - vh * .6));
+        it.sy = docStart; it.s0 = it.hero ? 20 : Math.max(20, docStart - vh * .85);
+        it.ex = it.side ? vw - it.size * .62 - it.lane * 14 : -it.size * .38 + it.lane * 14;
+      });
+      draw();
+    }
+    function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+    function draw() {
+      var y0 = scrollY;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i], t = reduce ? 1 : Math.min(1, Math.max(0, (y0 - it.s0) / (L.max - it.s0)));
+        if (y0 >= L.max - 2) t = 1;
+        var y = it.sy + (it.ry - it.sy) * t;
+        var land = ss(.82, 1, t), free = 1 - land;
+        var x = it.ex + (it.rx - it.ex) * land + Math.sin(t * 14 + it.ph) * it.wob * free;
+        var r = (it.r0 + it.spin * t) * free + it.rr * land;
+        it.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)';
+        var on = reduce || y0 > it.s0 - 1 && (y0 > 20);
+        if (on !== it.on) { it.on = on; it.el.classList.toggle('vis', on); if (on && !reduce && window.playFx) playFx('hoja'); }
+        var landed = t >= 1;
+        if (landed && !it.landed && !reduce && window.playFx) playFx('posa');
+        it.landed = landed;
+      }
+    }
+    var tick = false;
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; draw(); }); } }, { passive: true });
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    layout(); setTimeout(layout, 1200);
+  })();
+</script>
+</body>
+</html>

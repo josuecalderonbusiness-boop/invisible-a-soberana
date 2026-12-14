@@ -36,6 +36,9 @@
     { "source": "/clase-gratuita", "destination": "/public/clase-gratuita/index.html" },
     { "source": "/sala", "destination": "/public/sala/index.html" },
     { "source": "/bienvenida-bootcamp", "destination": "/public/bienvenida-bootcamp/index.html" },
+    { "source": "/martes", "destination": "/public/martes/index.html" },
+    { "source": "/martes/", "destination": "/public/martes/index.html" },
+    { "source": "/martes/:path*", "destination": "/public/martes/:path*" },
     { "source": "/:path*", "destination": "/index.html" }
   ]
 }

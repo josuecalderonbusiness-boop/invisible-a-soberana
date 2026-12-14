@@ -128,6 +128,10 @@
          -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .5s; }
   .snd.show { opacity:1; pointer-events:auto; }
   .snd svg { width:20px; height:20px; grid-area:1/1; }
+  .snd.ask { width:auto; padding:0 14px 0 10px; gap:6px; grid-auto-flow:column; font:500 13px 'Jost',sans-serif; animation:sndp 1.8s ease-in-out infinite; }
+  .snd.ask::after { content:'Toca para escuchar'; }
+  .snd.ask svg { grid-area:auto; }
+  @keyframes sndp { 50% { box-shadow:0 0 0 7px rgba(110,29,43,.12), 0 3px 10px rgba(92,56,30,.18); } }
   .snd .off { display:none; } .snd.muted .on { display:none; } .snd.muted .off { display:block; }
 
   /* Botón fijo de WhatsApp */
@@ -225,7 +229,7 @@
     }
     // Sonido: piano suave + un sonido de papel en cada momento del video
     var sfx = document.getElementById('sfx'), mus = document.getElementById('mus'), snd = document.getElementById('snd');
-    var muted = false, audioOn = false, MUS_VOL = .42;
+    var muted = false, audioOn = false, MUS_VOL = .6;
     sfx.volume = .42; mus.volume = 0;
     function fadeMusic(to, ms) {
       var from = mus.volume, t0 = performance.now();
@@ -234,8 +238,8 @@
     function startAudio() {
       if (audioOn || muted) return;
       var p = mus.play();
-      if (p && p.then) p.then(function () { audioOn = true; snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }).catch(function () {});
-      else { audioOn = true; snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }
+      if (p && p.then) p.then(function () { audioOn = true; snd.classList.remove('ask','muted'); snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }).catch(function () {});
+      else { audioOn = true; snd.classList.remove('ask','muted'); snd.classList.add('show'); fadeMusic(MUS_VOL, 2500); syncSfx(); }
     }
     function syncSfx() {
       if (muted || !audioOn) return;
@@ -253,9 +257,11 @@
       a.volume = fxVol[kind] * (0.7 + Math.random() * 0.3); a.play().catch(function () {});
     };
     // si la página se abrió sola, el sonido arranca con el primer toque
-    ['pointerdown', 'touchend', 'keydown'].forEach(function (ev) { addEventListener(ev, startAudio, { passive: true }); });
+    ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) { addEventListener(ev, startAudio, { passive: true }); });
     snd.addEventListener('click', function (e) {
-      e.stopPropagation(); muted = !muted; snd.classList.toggle('muted', muted); snd.setAttribute('aria-label', muted ? 'Poner el sonido' : 'Quitar el sonido');
+      e.stopPropagation();
+      if (!audioOn) { muted = false; startAudio(); return; }
+      muted = !muted; snd.classList.toggle('muted', muted); snd.setAttribute('aria-label', muted ? 'Poner el sonido' : 'Quitar el sonido');
       if (muted) { mus.pause(); sfx.pause(); } else if (!audioOn) { startAudio(); } else { mus.play().catch(function () {}); fadeMusic(MUS_VOL, 800); syncSfx(); }
     });
     document.addEventListener('visibilitychange', function () {
@@ -274,7 +280,11 @@
     v.addEventListener('timeupdate', function () { if (v.currentTime >= CARD_AT) showCard(); });
     v.addEventListener('ended', showCard);
     v.addEventListener('error', function () { scene.style.backgroundImage = 'url(casa_fin.jpg)'; started = true; scene.classList.add('playing'); showCard(); });
-    setTimeout(start, 3500);
+    setTimeout(function () {
+      if (!started) start();
+      // si todavía no suena (no tocó el sello): invitamos a activar el sonido
+      setTimeout(function () { if (!audioOn && !muted) snd.classList.add('show', 'muted', 'ask'); }, 600);
+    }, 6000);
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
       var toEnd = function () { v.currentTime = v.duration - 0.05; };
       if (v.readyState >= 1) toEnd(); else v.addEventListener('loadedmetadata', toEnd);

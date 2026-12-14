@@ -107,6 +107,13 @@
   .hours { margin:34px auto 0; max-width:300px; font-size:12.5px; color:var(--muted); line-height:1.75; }
   .hours dl { display:grid; grid-template-columns:1fr auto; }
   .hours dd { text-align:right; color:var(--ink); }
+  .h24 { position:relative; isolation:isolate; margin:30px auto 6px; max-width:330px; padding:20px 22px 18px; text-align:center; transform:rotate(1.2deg); }
+  .h24::before { content:""; position:absolute; inset:0; background:#FBF6EC; filter:url(#deckle) drop-shadow(0 6px 12px rgba(92,56,30,.16)); z-index:-1; }
+  .h24.rv.in { transform:rotate(1.2deg); }
+  .h24 .t { font-family:'Cormorant Garamond',serif; font-size:23px; line-height:1.25; color:var(--ink,#3B2A22); margin:0; }
+  .h24 .t b { color:var(--wine); font-weight:600; }
+  .h24 .t em { color:var(--wine); }
+  .h24 .s { margin:10px 0 0; font-size:13.5px; line-height:1.5; color:var(--muted); }
   .safe { margin-top:18px; text-align:center; font-size:12px; line-height:1.7; color:var(--muted); }
   .safe a { color:var(--wine); }
   .pile { position:relative; height:190px; margin-top:20px; }   /* aquí se amontonan las cosas que caen */
@@ -198,6 +205,10 @@
       <dt>EE. UU. (Este / Pacífico)</dt><dd>7:00 / 4:00 p. m.</dd>
       <dt>España</dt><dd>miércoles 1:00 a. m.</dd>
     </dl>
+  </div>
+  <div class="h24 rv">
+    <p class="t">Cada clase queda <b>solo 24 horas</b> en mi Instagram<br><em>y después se borra.</em></p>
+    <p class="s">Por eso te aviso por WhatsApp, para que no te la pierdas.</p>
   </div>
   <p class="safe rv">El vivo es en <a href="https://www.instagram.com/josuecalderon.oficial/" rel="noopener">@josuecalderon.oficial</a>.<br>El grupo es solo de avisos. Nunca te pediremos contraseñas ni datos bancarios.</p>
   <div class="bye">
